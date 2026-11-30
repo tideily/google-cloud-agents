@@ -1,5 +1,5 @@
 version: 1
 environment: {}
 checks:
-  hello:
-    cmd: ls -la
+  unit-tests:
+    cmd: uv run --frozen pytest tests/unit
