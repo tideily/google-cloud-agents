@@ -3,12 +3,33 @@ environment:
   packages:
     - uv
     - python-3.13
+  caches:
+    # uv download cache; pools are defined in .chainguard/ci/identities.yaml.
+    python: {}
 checks:
   unit-tests:
+    description: Unit tests against the locked dependencies.
+    # postsubmit runs on main fill the cache that pull requests start from.
+    trigger: [presubmit, postsubmit]
+    timeout: 15m
     cmd: uv run --frozen pytest tests/unit
-    network:
+    network: &pypi
       egress:
         # Package index: resolves the build backend (hatchling) for the project itself.
         - pypi.org
         # Locked wheels referenced by uv.lock.
         - files.pythonhosted.org
+  lint:
+    description: ruff, codespell and ty, as configured in pyproject.toml.
+    trigger: [presubmit, postsubmit]
+    timeout: 15m
+    steps:
+      - name: ruff-check
+        cmd: uv run --frozen --extra lint ruff check .
+      - name: ruff-format
+        cmd: uv run --frozen --extra lint ruff format --check .
+      - name: codespell
+        cmd: uv run --frozen --extra lint codespell
+      - name: ty
+        cmd: uv run --frozen --extra lint ty check .
+    network: *pypi

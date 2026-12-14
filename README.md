@@ -89,11 +89,17 @@ Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - 
 ## Continuous Integration
 
 Chainguard Checks runs the checks defined in `.chainguard/ci.yaml` on every
-push:
+pull request and on every merge to `main`:
 
 | Check | Command | Description |
 |-------|---------|-------------|
 | `unit-tests` | `uv run --frozen pytest tests/unit` | Runs the unit tests against the locked dependencies |
+| `lint` | `ruff check`, `ruff format --check`, `codespell`, `ty check` | Runs the `lint` extra's tools as configured in `pyproject.toml` |
+
+Checks share a uv download cache. Runs on `main` fill it, and pull requests
+opened by `tideily` organization members start from it. The cache pools are
+defined in `.chainguard/ci/identities.yaml` and take effect only once that file
+is on `main`.
 
 Integration tests (`tests/integration`) are not run in CI because they call the
 live model and start a local server. Run them locally before deploying.
