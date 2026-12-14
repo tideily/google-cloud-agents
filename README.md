@@ -149,4 +149,4 @@ an appropriate retention period.
 ## A2A Inspector
 
 This agent supports the [A2A Protocol](https://a2a-protocol.org/). Use the [A2A Inspector](https://github.com/a2aproject/a2a-inspector) to test interoperability.
-See the [A2A Inspector docs](https://github.com/a2aproject/a2a-inspector) for details.
+See the [A2A Inspector docs](https://github.com/a2aproject/a2a-inspector) for setup and usage details.
