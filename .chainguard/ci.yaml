@@ -1,5 +1,8 @@
 version: 1
-environment: {}
+environment:
+  packages:
+    - uv
+    - python-3.13
 checks:
   unit-tests:
     cmd: uv run --frozen pytest tests/unit
