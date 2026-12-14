@@ -6,3 +6,7 @@ environment:
 checks:
   unit-tests:
     cmd: uv run --frozen pytest tests/unit
+    network:
+      # uv downloads the locked wheels; --frozen fetches only the URLs in uv.lock.
+      egress:
+        - files.pythonhosted.org
