@@ -11,6 +11,7 @@ Agent generated with `agents-cli` version `1.5.0`
 
 ```
 google-cloud-agents/
+├── .chainguard/ci.yaml        # Chainguard Checks CI configuration
 ├── app/                       # Core agent code
 │   ├── agent.py               # Writer/Editor workflow graph
 │   ├── fast_api_app.py        # FastAPI Backend server
@@ -68,6 +69,7 @@ You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`
 | `agents-cli playground` | Launch local development environment                                                  |
 | `agents-cli lint`    | Run code quality checks                                                               |
 | `agents-cli eval run` | Generate traces and evaluate post quality and loop constraints                         |
+| `uv run pytest tests/unit` | Run unit tests (the tests CI runs)                                                     |
 | `uv run pytest tests/unit tests/integration` | Run unit and integration tests                                                        |
 
 ## 🛠️ Project Management
@@ -83,6 +85,24 @@ You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`
 ## Development
 
 Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
+
+## Continuous Integration
+
+Chainguard Checks runs the checks defined in `.chainguard/ci.yaml` on every
+push:
+
+| Check | Command | Description |
+|-------|---------|-------------|
+| `unit-tests` | `uv run --frozen pytest tests/unit` | Runs the unit tests against the locked dependencies |
+
+Integration tests (`tests/integration`) are not run in CI because they call the
+live model and start a local server. Run them locally before deploying.
+
+Check the CI status of the current commit with:
+
+```bash
+chainctl checks status
+```
 
 ## Deployment
 
