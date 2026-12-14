@@ -1,0 +1,19 @@
+version: 1
+identities: {}
+trust:
+  groups:
+    maintainers:
+      github:
+        org: tideily
+  subrings:
+    trusted:
+      authors: [maintainers]
+  github_token: 1.trusted
+  cache:
+    # Post-merge runs on main fill this pool.
+    trunk:
+      rings: [2]
+    # PRs from tideily members start from a read-only copy of trunk.
+    trusted:
+      rings: [1.trusted]
+      seed: trunk
