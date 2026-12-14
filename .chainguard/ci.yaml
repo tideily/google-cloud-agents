@@ -7,6 +7,8 @@ checks:
   unit-tests:
     cmd: uv run --frozen pytest tests/unit
     network:
-      # uv downloads the locked wheels; --frozen fetches only the URLs in uv.lock.
       egress:
+        # Package index: resolves the build backend (hatchling) for the project itself.
+        - pypi.org
+        # Locked wheels referenced by uv.lock.
         - files.pythonhosted.org
